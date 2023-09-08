@@ -4,7 +4,7 @@ targets:
     deploy:
       params:
         name: "@flownet/lib-load-browser-script-url"
-        version: 0.1.1
+        version: 0.1.2
     build:
-      id: 2f7cab4c-8e0c-4fdb-be2c-908537cc8fc2
-      ts: 1694166576268
+      id: 5aaa5478-36aa-4853-a660-d210496c3b27
+      ts: 1694167022535
