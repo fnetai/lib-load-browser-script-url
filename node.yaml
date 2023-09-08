@@ -1,0 +1,4 @@
+name: lib-load-browser-script-url
+features:
+  browser: true
+dependencies: []
