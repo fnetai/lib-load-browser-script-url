@@ -1,4 +1,4 @@
 name: lib-load-browser-script-url
-features:
-  browser: true
-dependencies: []
+npm::name: "@flownet/lib-load-browser-script-url"
+
+s::features.app.react: false

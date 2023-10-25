@@ -1,38 +1,71 @@
-export default ({ src, id, exists, defer, attrs }) => {
+export default ({ src, id, exists, defer, async: asyncAttr, attrs }) => {
     return new Promise((resolve, reject) => {
-        if (exists && exists()) return resolve();
+        // Validate parameters
+        if (typeof src !== 'string') {
+            return reject(new Error('Invalid src provided.'));
+        }
+        if (id && typeof id !== 'string') {
+            return reject(new Error('Invalid id provided.'));
+        }
+        if (attrs && typeof attrs !== 'object') {
+            return reject(new Error('Invalid attrs provided.'));
+        }
 
-        let scriptTag = id ? document.querySelector(`script[id="${id}"]`) : document.createElement("script");
+        // Check if the script already exists
+        if (exists && typeof exists === 'function' && exists()) {
+            return resolve({ message: 'Script already exists' });
+        }
 
+        // Create or get existing script tag
+        let scriptTag;
+        if (id) {
+            scriptTag = document.querySelector(`script[id="${id}"]`);
+            if (!scriptTag) {
+                // Create a new script tag if it doesn't exist yet
+                scriptTag = document.createElement("script");
+                scriptTag.id = id;
+            }
+        } else {
+            scriptTag = document.createElement("script");
+        }
+
+        // If the script is already loaded, resolve
         if (scriptTag.src) return resolve({ scriptTag });
 
-        // onload
+        // Handle onload event
         const prevOnload = scriptTag.onload;
         scriptTag.onload = (event) => {
             resolve({ scriptTag });
             if (prevOnload) prevOnload(event);
         };
 
-        // onerror
+        // Handle error event
         const prevOnError = scriptTag.onerror;
         scriptTag.onerror = (event) => {
             reject(new Error(`Failed to load script at ${src}`));
             if (prevOnError) prevOnError(event);
         };
 
+        // Set attributes
         scriptTag.type = "text/javascript";
-        scriptTag.defer = !!defer;
-        scriptTag.async = !defer;
+        if (typeof defer === 'boolean') {
+            scriptTag.defer = defer;
+        }
+        if (typeof asyncAttr === 'boolean') {
+            scriptTag.async = asyncAttr;
+        }
 
+        // Additional attributes
         if (attrs) {
             for (let key in attrs) {
-                scriptTag.setAttribute(key, attrs[key]);
+                scriptTag[key] = attrs[key]; // Direct assignment
             }
         }
 
+        // Set the source
         scriptTag.src = src;
-        scriptTag.id = id;
 
+        // Append to document head
         document.head.appendChild(scriptTag);
     });
 };

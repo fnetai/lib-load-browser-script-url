@@ -1,10 +1,6 @@
 targets:
   - name: npm
     enabled: true
-    deploy:
-      params:
-        name: "@flownet/lib-load-browser-script-url"
-        version: 0.1.4
-    build:
-      id: ne4TEKnPLc4pW2z52ro-xQ7H
-      ts: 1696559287034
+    params:
+      name: "@flownet/lib-load-browser-script-url"
+      version: 0.2.2
