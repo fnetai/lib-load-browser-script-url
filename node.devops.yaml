@@ -1,6 +1,0 @@
-targets:
-  - name: npm
-    enabled: true
-    params:
-      name: "@flownet/lib-load-browser-script-url"
-      version: 0.2.2
