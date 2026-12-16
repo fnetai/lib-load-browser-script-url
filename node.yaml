@@ -1,4 +1,0 @@
-name: lib-load-browser-script-url
-npm::name: "@flownet/lib-load-browser-script-url"
-
-s::features.app.react: false

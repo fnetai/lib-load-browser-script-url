@@ -1,0 +1,10 @@
+name: lib-load-browser-script-url
+
+ai::name: "@fnet/load-browser-script-url"
+s::repo.url: https://github.com/fnetai/lib-load-browser-script-url.git
+
+features:
+  runtime:
+    type: bun
+  app: false
+  cli: false
